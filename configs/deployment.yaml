@@ -1,0 +1,44 @@
+deployment:
+  environment: "production"
+  region: "us-east-1"
+  
+  lambda:
+    function_name: "sales-funnel-api"
+    runtime: "python3.9"
+    timeout: 30
+    memory_size: 512
+    handler: "src.lambda_handler.handler"
+    
+    environment_variables:
+      MODEL_PATH: "/tmp/models"
+      LOG_LEVEL: "INFO"
+      S3_BUCKET: "${S3_BUCKET}"
+      DB_HOST: "${DB_HOST}"
+      DB_PORT: "${DB_PORT}"
+      DB_NAME: "${DB_NAME}"
+      DB_USER: "${DB_USER}"
+      DB_PASSWORD: "${DB_PASSWORD}"
+      
+  api_gateway:
+    name: "sales-funnel-api"
+    stage: "prod"
+    cors_enabled: true
+    
+  monitoring:
+    prometheus_endpoint: "/metrics"
+    grafana_dashboard: "sales-funnel"
+    
+    alerts:
+      error_rate_threshold: 0.01
+      latency_threshold: 500
+      uptime_threshold: 0.999
+      
+  scaling:
+    min_capacity: 1
+    max_capacity: 10
+    target_cpu_utilization: 70
+    
+  security:
+    vpc_enabled: false
+    encryption_at_rest: true
+    encryption_in_transit: true

@@ -1,0 +1,41 @@
+model:
+  name: "sales_funnel_xgb"
+  type: "xgboost"
+  version: "1.0.0"
+  
+  parameters:
+    max_depth: 6
+    n_estimators: 400
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    eval_metric: "logloss"
+    
+  features:
+    numerical:
+      - "lead_score"
+      - "company_size"
+      - "deal_value"
+      - "days_in_funnel"
+      - "interaction_count"
+      - "email_open_rate"
+      - "website_visits"
+      
+    categorical:
+      - "lead_source"
+      - "industry"
+      - "region"
+      - "sales_stage"
+      
+    target: "conversion"
+    
+  thresholds:
+    high_priority: 0.8
+    medium_priority: 0.6
+    low_priority: 0.3
+    
+  performance_targets:
+    roc_auc: 0.85
+    pr_auc: 0.80
+    f1_score: 0.75
